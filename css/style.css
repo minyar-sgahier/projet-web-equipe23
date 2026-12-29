@@ -1,0 +1,277 @@
+/* =================================================
+   MEMBRE 1 : MINYAR SGAHIER
+   Base commune : :root, header sticky, Hero, footer
+   ================================================= */
+
+/* 1. Variables CSS obligatoires */
+:root {
+    --bleu-marine: #1B263B;
+    --dore: #C5A059;
+    --creme: #FAF8F5;
+    --blanc: #FFFFFF;
+    --texte: #2C353F;
+    --gris-doux: #6B7280;
+}
+
+/* 2. Reset & typographie globale */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', Arial, sans-serif;
+    background-color: var(--creme);
+    color: var(--texte);
+    line-height: 1.6;
+}
+
+h1, h2, h3 {
+    font-family: 'Playfair Display', Georgia, serif;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
+
+.conteneur {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* 3. Header Sticky & Navigation */
+.header-principal {
+    background-color: var(--bleu-marine);
+    color: var(--blanc);
+    padding: 15px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.header-contenu {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--dore);
+}
+
+.logo-img {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--dore);
+}
+
+.menu-nav {
+    display: flex;
+    gap: 22px;
+}
+
+.menu-nav a {
+    color: var(--creme);
+    font-size: 15px;
+}
+
+.menu-nav a:hover,
+.menu-nav a.actif {
+    color: var(--dore);
+}
+
+/* 4. Animation @keyframes pour la bannière Hero */
+@keyframes apparitionHero {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 5. Bannière Hero */
+.hero {
+    height: 480px;
+    background-image: linear-gradient(rgba(27, 38, 59, 0.62), rgba(27, 38, 59, 0.62)),
+                      url('../images/banniere-hero.jpg');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: var(--blanc);
+    padding: 20px;
+}
+
+.hero-contenu {
+    max-width: 750px;
+    animation: apparitionHero 1.2s ease-out;
+}
+
+.hero-contenu h1 {
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.hero-contenu p {
+    font-size: 17px;
+    margin-bottom: 25px;
+}
+
+/* 6. Boutons */
+.btn-principal {
+    display: inline-block;
+    background-color: var(--dore);
+    color: var(--bleu-marine);
+    padding: 12px 28px;
+    border-radius: 25px;
+    font-weight: 600;
+    border: 2px solid var(--dore);
+}
+
+.btn-principal:hover {
+    background-color: transparent;
+    color: var(--dore);
+}
+
+.btn-secondaire {
+    display: inline-block;
+    margin-top: 10px;
+    color: var(--bleu-marine);
+    border: 2px solid var(--dore);
+    padding: 8px 18px;
+    border-radius: 20px;
+    font-weight: 500;
+    font-size: 14px;
+}
+
+.btn-secondaire:hover {
+    background-color: var(--dore);
+    color: var(--bleu-marine);
+}
+
+/* 7. Section : Nos 3 salles vedettes */
+.section-vedettes {
+    margin: 55px auto;
+}
+
+.titre-section {
+    text-align: center;
+    font-size: 32px;
+    color: var(--bleu-marine);
+    margin-bottom: 35px;
+}
+
+.grille-vedettes {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.carte-salle {
+    background-color: var(--blanc);
+    width: 32%;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--dore);
+}
+
+.carte-salle img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.carte-contenu {
+    padding: 18px;
+}
+
+.carte-contenu h3 {
+    color: var(--bleu-marine);
+    margin-bottom: 8px;
+}
+
+.info-salle,
+.prix-salle {
+    font-size: 14px;
+    color: var(--gris-doux);
+    margin-bottom: 6px;
+}
+
+/* 8. Section : Atouts */
+.section-atouts {
+    background-color: var(--blanc);
+    padding: 50px 0;
+    border-top: 1px solid #E5E7EB;
+    border-bottom: 1px solid #E5E7EB;
+}
+
+.liste-atouts {
+    list-style: disc;
+    max-width: 800px;
+    margin: 0 auto;
+    padding-left: 25px;
+}
+
+.liste-atouts li {
+    margin-bottom: 12px;
+}
+
+/* 9. Footer commun */
+.footer-principal {
+    background-color: var(--bleu-marine);
+    color: var(--creme);
+    padding: 40px 0 20px;
+    margin-top: 60px;
+    border-top: 3px solid var(--dore);
+}
+
+.footer-grille {
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+    margin-bottom: 25px;
+}
+
+.footer-col {
+    flex: 1;
+}
+
+.footer-col h3 {
+    color: var(--dore);
+    margin-bottom: 12px;
+}
+
+.footer-col a {
+    color: var(--dore);
+}
+
+.liens-sociaux li {
+    margin-bottom: 6px;
+}
+
+.footer-copyright {
+    text-align: center;
+    font-size: 14px;
+    padding-top: 15px;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
