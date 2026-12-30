@@ -11,6 +11,9 @@
     --blanc: #FFFFFF;
     --texte: #2C353F;
     --gris-doux: #6B7280;
+   --police-titre: 'Playfair Display', Georgia, serif;
+  --police-texte: 'Poppins', Arial, sans-serif;
+   
 }
 
 /* 2. Reset & typographie globale */
@@ -21,14 +24,14 @@
 }
 
 body {
-    font-family: 'Poppins', Arial, sans-serif;
-    background-color: var(--creme);
-    color: var(--texte);
-    line-height: 1.6;
+    font-family: var(--police-texte);
+  background-color: var(--creme);
+  color: var(--texte);
+  line-height: 1.6;
 }
 
 h1, h2, h3 {
-    font-family: 'Playfair Display', Georgia, serif;
+    font-family: var(--police-titre);
 }
 
 a {
@@ -63,13 +66,14 @@ ul {
 }
 
 .logo {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    font-family: 'Playfair Display', Georgia, serif;
-    font-size: 20px;
-    font-weight: 700;
-    color: var(--dore);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--dore);
+  font-family: var(--police-titre);
+  font-size: 1.35rem;
+  font-weight: 700;
+
 }
 
 .logo-img {
@@ -274,4 +278,29 @@ ul {
     font-size: 14px;
     padding-top: 15px;
     border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+/* =========================================================
+   Responsive Design (CSS Grid + Media Queries)
+   ========================================================= */
+img { max-width: 100%; }
+a { transition: 0.3s; }
+
+/* Grid */
+.header-contenu { display: grid; grid-template-columns: 1fr auto; }
+.menu-nav { display: grid; grid-template-columns: repeat(6, auto); }
+.grille-vedettes { display: grid; grid-template-columns: repeat(3, 1fr); }
+.footer-grille { display: grid; grid-template-columns: repeat(3, 1fr); }
+.carte-salle { width: auto; }
+
+/* Tablette */
+@media (max-width: 768px) {
+  .header-contenu, .grille-vedettes, .footer-grille { grid-template-columns: 1fr; }
+  .menu-nav { grid-template-columns: repeat(3, auto); justify-content: center; margin-top: 12px; }
+  .logo { justify-content: center; }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .menu-nav { grid-template-columns: repeat(2, auto); }
+  .hero-contenu h1 { font-size: 28px; }
 }
